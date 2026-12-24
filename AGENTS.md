@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Visual frontend only: demo data comes from `src/data/school.ts` (deterministic generator, no `Math.random`), because SSR and the browser must render the same values.
+- The app shell (sidebar, header, phone bar) wraps `<Outlet />` in `__root.tsx`; `/login` renders without it.
+- Shared building blocks live in `src/components/kit.tsx`; pages reuse them so every section keeps one style.
+- Filters, tabs and page numbers live in the URL through `src/lib/search.ts`, so views can be linked.
